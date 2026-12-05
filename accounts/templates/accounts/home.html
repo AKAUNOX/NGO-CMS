@@ -1,0 +1,367 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Home | CareNest{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: 620px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: #f3f2e9;
+        padding: 90px 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: #e1e9dc;
+        color: #315b43;
+        padding: 9px 18px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(42px, 6vw, 72px);
+        line-height: 1.12;
+        font-weight: 600;
+        max-width: 650px;
+    }
+
+    .hero h1 span {
+        color: #78966f;
+        font-style: italic;
+    }
+
+    .hero p {
+        color: #667267;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 530px;
+        margin-top: 22px;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+        border-radius: 48% 48% 18px 18px;
+        box-shadow: 0 20px 50px rgba(32, 62, 45, 0.13);
+    }
+
+    .section-label {
+        color: #78966f;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .section-heading {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(32px, 4vw, 46px);
+        font-weight: 600;
+    }
+
+    .mission-section {
+        padding: 100px 0;
+        background: #fff;
+    }
+
+    .mission-card {
+        background: #f5f5ef;
+        border-radius: 18px;
+        padding: 35px;
+        height: 100%;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .mission-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(32, 62, 45, .09);
+    }
+
+    .mission-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #e1e9dc;
+        color: #315b43;
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+    .mission-card h3 {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: 23px;
+    }
+
+    .mission-card p {
+        color: #737d73;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .impact-section {
+        background: #203e2d;
+        color: white;
+        padding: 75px 0;
+    }
+
+    .impact-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 42px;
+        color: #d5e2ca;
+    }
+
+    .impact-text {
+        color: #d1d9d0;
+        font-size: 14px;
+    }
+
+    .join-section {
+        background: #f3f2e9;
+        padding: 90px 0;
+        text-align: center;
+    }
+
+    .join-section h2 {
+        font-family: 'Playfair Display', serif;
+        color: #203e2d;
+        font-size: clamp(32px, 4vw, 46px);
+    }
+
+    .btn-nature {
+        background: #315b43;
+        color: white;
+        border: 1px solid #315b43;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        transition: .3s ease;
+    }
+
+    .btn-nature:hover {
+        background: #203e2d;
+        border-color: #203e2d;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .btn-outline-nature {
+        color: #315b43;
+        border: 1px solid #315b43;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+    .btn-outline-nature:hover {
+        background: #315b43;
+        color: white;
+    }
+
+    @media (max-width: 767px) {
+        .hero {
+            padding: 65px 0;
+            text-align: center;
+        }
+
+        .hero p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image {
+            height: 320px;
+            margin-top: 40px;
+        }
+
+        .mission-section {
+            padding: 65px 0;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7 hero-content">
+                <span class="hero-tag">Together for a better tomorrow</span>
+
+                <h1>
+                    Small acts can create
+                    <span>big changes.</span>
+                </h1>
+
+                <p>
+                    We believe every person deserves an opportunity to grow.
+                    Join our community as we work towards education,
+                    equality and a better future for everyone.
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                    <a href="/register/" class="btn btn-nature">
+                        Become a Volunteer →
+                    </a>
+
+                    <a href="{% url 'donate' %}" class="btn btn-outline-nature">
+                        Support Our Work
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <img
+                    src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000"
+                    alt="Community members supporting children"
+                    class="hero-image"
+                >
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Mission Section -->
+<section class="mission-section">
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <span class="section-label">What drives us</span>
+            <h2 class="section-heading mt-3">Our Mission & Purpose</h2>
+            <p class="text-secondary mx-auto mt-3" style="max-width: 650px;">
+                We work to create meaningful change through community support,
+                social welfare and opportunities for everyone.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4 reveal">
+                <div class="mission-card">
+                    <div class="mission-icon">♡</div>
+                    <h3>Community Care</h3>
+                    <p>
+                        Supporting individuals and families through
+                        compassion, care and community participation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="mission-card">
+                    <div class="mission-icon">✦</div>
+                    <h3>Education for All</h3>
+                    <p>
+                        Creating opportunities for learning, growth
+                        and a brighter future for the next generation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+                <div class="mission-card">
+                    <div class="mission-icon">♧</div>
+                    <h3>Social Impact</h3>
+                    <p>
+                        Encouraging people to work together and build
+                        stronger, healthier and more inclusive communities.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Impact Section -->
+<section class="impact-section">
+    <div class="container text-center">
+        <span class="section-label" style="color: #c5d7b9;">
+            Every contribution matters
+        </span>
+
+        <h2 class="section-heading text-white mt-3 mb-5">
+            Change begins when we come together.
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-number">01</div>
+                <div class="impact-text">Stronger Communities</div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-number">02</div>
+                <div class="impact-text">Better Education</div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-number">03</div>
+                <div class="impact-text">More Opportunities</div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="impact-number">04</div>
+                <div class="impact-text">Lasting Change</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Join Us Section -->
+<section class="join-section">
+    <div class="container reveal">
+        <span class="section-label">Be part of something meaningful</span>
+
+        <h2 class="mt-3">
+            Your support can make a difference.
+        </h2>
+
+        <p class="text-secondary mx-auto mt-3 mb-4" style="max-width: 600px;">
+            Whether you volunteer your time or make a donation,
+            every contribution helps us move closer to our mission.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <a href="/register/" class="btn btn-nature">
+                Join Our Community →
+            </a>
+
+            <a href="{% url 'donate' %}" class="btn btn-outline-nature">
+                Make a Donation
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

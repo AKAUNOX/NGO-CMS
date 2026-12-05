@@ -1,0 +1,271 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}API Developer Portal | NGO-CMS{% endblock %}
+
+{% block extra_css %}
+<style>
+    .api-hero {
+        background: linear-gradient(135deg, #153e2d, #245c43);
+        color: white;
+        padding: 75px 25px;
+        border-radius: 0 0 35px 35px;
+        text-align: center;
+    }
+
+    .api-hero h1 {
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 700;
+    }
+
+    .api-hero p {
+        color: #dce9d9;
+        max-width: 650px;
+        margin: 18px auto;
+        line-height: 1.8;
+    }
+
+    .api-badge {
+        display: inline-block;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.25);
+        padding: 8px 17px;
+        border-radius: 30px;
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .api-card {
+        background: white;
+        border: 1px solid #e9eee7;
+        border-radius: 20px;
+        padding: 25px;
+        height: 100%;
+        transition: .3s ease;
+    }
+
+    .api-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(31,65,45,.10);
+    }
+
+    .api-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf2e7;
+        color: #245c43;
+        border-radius: 14px;
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    .method {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        background: #e5f4e9;
+        color: #19713c;
+    }
+
+    .method.post {
+        background: #fff1dc;
+        color: #a15b08;
+    }
+
+    .endpoint {
+        display: block;
+        background: #f4f6f2;
+        padding: 12px;
+        border-radius: 9px;
+        color: #245c43;
+        font-family: monospace;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+        margin-top: 12px;
+    }
+
+    .code-panel {
+        background: #172b22;
+        color: #dce9d9;
+        padding: 22px;
+        border-radius: 15px;
+        font-family: monospace;
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-x: auto;
+    }
+
+    .api-note {
+        background: #eaf2e7;
+        border-left: 4px solid #245c43;
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .api-section {
+        padding: 65px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="api-hero">
+    <div class="container">
+        <span class="api-badge">DEVELOPER RESOURCES</span>
+        <h1>NGO-CMS API Portal</h1>
+        <p>
+            Explore our REST APIs and access project, blog, media,
+            volunteer and contact information through structured endpoints.
+        </p>
+        <a href="#endpoints" class="btn btn-light rounded-pill px-4 py-3 fw-semibold">
+            Explore APIs
+        </a>
+    </div>
+</section>
+
+<section class="api-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">API OVERVIEW</span>
+            <h2 class="section-heading mt-2">Available API Endpoints</h2>
+            <p class="text-secondary">
+                Five REST API endpoints currently available in NGO-CMS.
+            </p>
+        </div>
+
+        <div class="row g-4" id="endpoints">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="api-card">
+                    <div class="api-icon">📁</div>
+                    <h4>Projects API</h4>
+                    <p class="text-secondary">Retrieve NGO project information and details.</p>
+                    <span class="method">GET</span>
+                    <code class="endpoint">/api/projects/</code>
+                    <a href="/api/projects/" target="_blank" class="btn btn-outline-success rounded-pill mt-3">Try Endpoint →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="api-card">
+                    <div class="api-icon">📝</div>
+                    <h4>Blogs API</h4>
+                    <p class="text-secondary">Retrieve published blog articles.</p>
+                    <span class="method">GET</span>
+                    <code class="endpoint">/api/blogs/</code>
+                    <a href="/api/blogs/" target="_blank" class="btn btn-outline-success rounded-pill mt-3">Try Endpoint →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="api-card">
+                    <div class="api-icon">🖼️</div>
+                    <h4>Media API</h4>
+                    <p class="text-secondary">Retrieve published media information.</p>
+                    <span class="method">GET</span>
+                    <code class="endpoint">/api/media/</code>
+                    <a href="/api/media/" target="_blank" class="btn btn-outline-success rounded-pill mt-3">Try Endpoint →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="api-card">
+                    <div class="api-icon">🤝</div>
+                    <h4>Volunteer API</h4>
+                    <p class="text-secondary">Submit volunteer registration information.</p>
+                    <span class="method post">POST</span>
+                    <code class="endpoint">/api/volunteers/</code>
+                    <p class="small text-secondary mt-3">Accepts JSON data through POST requests.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-6">
+                <div class="api-card">
+                    <div class="api-icon">✉️</div>
+                    <h4>Contact API</h4>
+                    <p class="text-secondary">Submit a contact message to NGO-CMS.</p>
+                    <span class="method post">POST</span>
+                    <code class="endpoint">/api/contact/</code>
+                    <p class="small text-secondary mt-3">Accepts JSON data through POST requests.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="api-section pt-0">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="section-label">GETTING STARTED</span>
+            <h2 class="section-heading mt-2">How to Use the APIs</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="api-card">
+                    <h4>Example GET Request</h4>
+                    <p class="text-secondary">Retrieve project information.</p>
+                    <div class="code-panel">
+                        GET /api/projects/<br>
+                        Accept: application/json
+                    </div>
+                    <p class="small text-secondary mt-3">
+                        Open the Projects API endpoint to view its JSON response.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="api-card">
+                    <h4>Example POST Request</h4>
+                    <p class="text-secondary">Submit a volunteer registration.</p>
+                    <div class="code-panel">
+                        POST /api/volunteers/<br>
+                        Content-Type: application/json<br><br>
+                        {<br>
+                        &nbsp; "full_name": "Example User",<br>
+                        &nbsp; "email": "user@example.com",<br>
+                        &nbsp; "phone": "9876543210",<br>
+                        &nbsp; "skills": "Teaching",<br>
+                        &nbsp; "availability": "Weekends",<br>
+                        &nbsp; "message": "I want to volunteer"<br>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="api-note mt-4">
+            <strong>Important:</strong>
+            The example POST request is illustrative. Use test information
+            when submitting data. The POST endpoints are publicly accessible
+            and should be protected against spam before production deployment.
+        </div>
+    </div>
+</section>
+
+<section class="api-section pt-0">
+    <div class="container">
+        <div class="api-card text-center">
+            <span class="section-label">BUILT FOR CONNECTION</span>
+            <h2 class="section-heading mt-2">Connect. Integrate. Make an Impact.</h2>
+            <p class="text-secondary mt-3">
+                NGO-CMS provides structured REST API access to selected
+                platform resources and submission services.
+            </p>
+            <a href="{% url 'contact' %}" class="btn btn-green mt-2">
+                Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

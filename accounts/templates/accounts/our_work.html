@@ -1,0 +1,310 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Our Work | CareNest{% endblock %}
+
+{% block extra_css %}
+<style>
+    .work-hero {
+        background: #f3f2e9;
+        padding: 100px 0;
+        text-align: center;
+    }
+
+    .work-tag {
+        display: inline-block;
+        background: #e1e9dc;
+        color: #315b43;
+        padding: 9px 20px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
+
+    .work-hero h1 {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(42px, 6vw, 65px);
+        font-weight: 600;
+    }
+
+    .work-hero h1 span {
+        color: #78966f;
+        font-style: italic;
+    }
+
+    .work-hero p {
+        color: #667267;
+        max-width: 650px;
+        margin: 20px auto 0;
+        line-height: 1.9;
+        font-size: 17px;
+    }
+
+    .work-section {
+        padding: 95px 0;
+        background: #fff;
+    }
+
+    .section-label {
+        color: #78966f;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .section-heading {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(32px, 4vw, 44px);
+        font-weight: 600;
+    }
+
+    .work-card {
+        background: #f5f5ef;
+        border-radius: 18px;
+        overflow: hidden;
+        height: 100%;
+        transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .work-card:hover {
+        transform: translateY(-9px);
+        box-shadow: 0 20px 40px rgba(32, 62, 45, .12);
+    }
+
+    .work-card img {
+        width: 100%;
+        height: 245px;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+
+    .work-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .work-image-wrap {
+        overflow: hidden;
+    }
+
+    .work-card-body {
+        padding: 30px;
+    }
+
+    .work-number {
+        color: #78966f;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .work-card h3 {
+        color: #203e2d;
+        font-family: 'Playfair Display', serif;
+        font-size: 25px;
+        margin: 13px 0;
+    }
+
+    .work-card p {
+        color: #737d73;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .work-belief {
+        background: #203e2d;
+        padding: 85px 0;
+        text-align: center;
+    }
+
+    .work-belief h2 {
+        color: #fff;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(32px, 5vw, 46px);
+    }
+
+    .work-belief p {
+        color: #d1d9d0;
+        max-width: 650px;
+        margin: 20px auto 0;
+        line-height: 1.9;
+    }
+
+    .work-button {
+        display: inline-block;
+        background: #fff;
+        color: #315b43;
+        padding: 14px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .3s ease;
+    }
+
+    .work-button:hover {
+        background: #e1e9dc;
+        color: #203e2d;
+        transform: translateY(-3px);
+    }
+
+    @media(max-width: 767px) {
+        .work-hero {
+            padding: 70px 0;
+        }
+
+        .work-section {
+            padding: 65px 0;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="work-hero">
+    <div class="container reveal">
+        <span class="work-tag">Our initiatives</span>
+
+        <h1>
+            Creating change,<br>
+            <span>one step at a time.</span>
+        </h1>
+
+        <p>
+            Through community initiatives, education and environmental
+            awareness, we work towards building a more supportive
+            and sustainable society.
+        </p>
+    </div>
+</section>
+
+
+<!-- Our Work Cards -->
+<section class="work-section">
+    <div class="container">
+
+        <div class="text-center mb-5 reveal">
+            <span class="section-label">Where we focus</span>
+
+            <h2 class="section-heading mt-3">
+                The areas that inspire our work
+            </h2>
+
+            <p class="text-secondary mx-auto mt-3" style="max-width: 650px;">
+                We believe meaningful progress begins with action.
+                These are the key areas where our initiatives focus.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Education -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="work-card">
+                    <div class="work-image-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900"
+                            alt="Children learning in a classroom"
+                        >
+                    </div>
+
+                    <div class="work-card-body">
+                        <span class="work-number">01 / EDUCATION</span>
+
+                        <h3>Education for All</h3>
+
+                        <p>
+                            Supporting learning opportunities and
+                            educational development to help individuals
+                            build a brighter future.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Community Welfare -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="work-card">
+                    <div class="work-image-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=900"
+                            alt="People supporting their community"
+                        >
+                    </div>
+
+                    <div class="work-card-body">
+                        <span class="work-number">02 / COMMUNITY</span>
+
+                        <h3>Community Welfare</h3>
+
+                        <p>
+                            Helping communities through social welfare
+                            activities, collaboration and meaningful
+                            community participation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Environment -->
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="work-card">
+                    <div class="work-image-wrap">
+                        <img
+                            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+                            alt="Green forest and natural environment"
+                        >
+                    </div>
+
+                    <div class="work-card-body">
+                        <span class="work-number">03 / ENVIRONMENT</span>
+
+                        <h3>Environmental Care</h3>
+
+                        <p>
+                            Promoting environmental awareness,
+                            sustainability and responsibility
+                            towards our natural surroundings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Closing Section -->
+<section class="work-belief">
+    <div class="container reveal">
+
+        <span class="section-label" style="color: #c5d7b9;">
+            Make a difference
+        </span>
+
+        <h2 class="mt-3">
+            Real change starts with people like you.
+        </h2>
+
+        <p>
+            Your time, support and contribution can help create
+            meaningful opportunities. Join us in working towards
+            a better future for everyone.
+        </p>
+
+        <a href="/register/" class="work-button mt-4">
+            Become a Volunteer →
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

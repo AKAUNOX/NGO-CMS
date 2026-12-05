@@ -1,0 +1,272 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Volunteer Dashboard | NGO-CMS{% endblock %}
+
+{% block content %}
+
+<style>
+    .volunteer-section {
+        background: #f8f8f0;
+        min-height: 85vh;
+        padding: 55px 0 75px;
+    }
+
+    .volunteer-welcome {
+        background: #245c43;
+        color: white;
+        border-radius: 24px;
+        padding: 38px;
+        margin-bottom: 30px;
+        box-shadow: 0 12px 30px rgba(31, 65, 45, 0.08);
+    }
+
+    .welcome-label {
+        color: #c7ddc5;
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .volunteer-welcome h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .volunteer-welcome p {
+        color: #e0ebdf;
+        margin-bottom: 5px;
+    }
+
+    .section-heading {
+        color: #153e2d;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .section-description {
+        color: #758178;
+        margin-bottom: 28px;
+    }
+
+    .volunteer-card {
+        background: white;
+        border: 1px solid #edf0e9;
+        border-radius: 20px;
+        padding: 28px;
+        height: 100%;
+        box-shadow: 0 8px 28px rgba(31, 65, 45, 0.05);
+        transition: 0.3s ease;
+    }
+
+    .volunteer-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 35px rgba(31, 65, 45, 0.09);
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+        background: #e8efe3;
+        color: #245c43;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+
+    .volunteer-card h3 {
+        color: #153e2d;
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .volunteer-card p {
+        color: #758178;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .account-card {
+        background: white;
+        border: 1px solid #edf0e9;
+        border-radius: 20px;
+        padding: 30px;
+        height: 100%;
+        box-shadow: 0 8px 28px rgba(31, 65, 45, 0.05);
+    }
+
+    .account-card h3 {
+        color: #153e2d;
+        font-size: 21px;
+        margin-bottom: 22px;
+    }
+
+    .account-detail {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #edf0e9;
+    }
+
+    .account-detail:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        color: #758178;
+        font-size: 14px;
+    }
+
+    .detail-value {
+        color: #263b30;
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .volunteer-message {
+        border-radius: 12px;
+    }
+
+    @media (max-width: 576px) {
+        .volunteer-welcome {
+            padding: 27px 23px;
+        }
+
+        .volunteer-welcome h1 {
+            font-size: 25px;
+        }
+
+        .account-card,
+        .volunteer-card {
+            padding: 23px;
+        }
+    }
+</style>
+
+<section class="volunteer-section">
+    <div class="container">
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show volunteer-message">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Welcome Section -->
+        <div class="volunteer-welcome reveal">
+            <div class="welcome-label">Volunteer Portal</div>
+
+            <h1>Welcome, {{ request.user.full_name }}!</h1>
+
+            <p>{{ request.user.email }}</p>
+            <p>Account Role: {{ request.user.role|title }}</p>
+        </div>
+
+        <div class="mb-4 reveal">
+            <h2 class="section-heading">Volunteer Dashboard</h2>
+
+            <p class="section-description">
+                Your time and dedication can make a meaningful difference.
+                Explore your volunteer activities below.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Account Information -->
+            <div class="col-lg-6 reveal">
+                <div class="account-card">
+
+                    <div class="card-icon">👤</div>
+
+                    <h3>Account Information</h3>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value">{{ request.user.full_name }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value">{{ request.user.email }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Account Role</span>
+                        <span class="detail-value">{{ request.user.role|title }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Account Status</span>
+                        <span class="detail-value">{{ request.user.status|title }}</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Volunteer Activities -->
+            <div class="col-lg-6">
+                <div class="row g-4">
+
+                    <div class="col-12 reveal">
+                        <div class="volunteer-card">
+                            <div class="card-icon">🤝</div>
+
+                            <h3>Volunteer Opportunities</h3>
+
+                            <p>
+                                Discover ways to contribute your skills
+                                and support the NGO's mission.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 reveal">
+                        <div class="volunteer-card">
+                            <div class="card-icon">📅</div>
+
+                            <h3>Participate in NGO Events</h3>
+
+                            <p>
+                                Get involved in community programs,
+                                activities and upcoming NGO events.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 reveal">
+                        <div class="volunteer-card">
+                            <div class="card-icon">📋</div>
+
+                            <h3>Volunteering Activities</h3>
+
+                            <p>
+                                Keep track of your volunteering
+                                contributions and assigned tasks.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

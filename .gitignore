@@ -1,0 +1,21 @@
+
+venv/
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+.vscode/
+
+# Environment and secret backup files
+.env.*
+*.webhook-backup
+
+# Database backups
+*.sql
+*.dump
+*.bak
+
+# Python and Django generated files
+.venv/
+staticfiles/
+*.log

@@ -1,0 +1,269 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Donor Dashboard | NGO-CMS{% endblock %}
+
+{% block content %}
+
+<style>
+    .donor-dashboard {
+        background: #f8f8f0;
+        min-height: 85vh;
+        padding: 55px 0 75px;
+    }
+
+    .dashboard-welcome {
+        background: #245c43;
+        color: white;
+        border-radius: 24px;
+        padding: 38px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-welcome p {
+        color: #e0ebdf;
+        margin-bottom: 5px;
+    }
+
+    .welcome-label {
+        color: #c7ddc5;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .dashboard-heading {
+        color: #153e2d;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-subtitle {
+        color: #758178;
+        margin-bottom: 28px;
+    }
+
+    .dashboard-card {
+        background: white;
+        border: 1px solid #edf0e9;
+        border-radius: 20px;
+        padding: 28px;
+        height: 100%;
+        box-shadow: 0 8px 28px rgba(31, 65, 45, 0.05);
+        transition: 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 35px rgba(31, 65, 45, 0.09);
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+        background: #e8efe3;
+        color: #245c43;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+
+    .dashboard-card h3 {
+        color: #153e2d;
+        font-size: 19px;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-card p {
+        color: #758178;
+        line-height: 1.7;
+    }
+
+    .account-card {
+        background: white;
+        border: 1px solid #edf0e9;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 28px rgba(31, 65, 45, 0.05);
+    }
+
+    .account-card h3 {
+        color: #153e2d;
+        font-size: 21px;
+        margin-bottom: 22px;
+    }
+
+    .account-detail {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #edf0e9;
+    }
+
+    .account-detail:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        color: #758178;
+        font-size: 14px;
+    }
+
+    .detail-value {
+        color: #263b30;
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-link {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 11px 23px;
+        background: #245c43;
+        color: white;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+    .dashboard-link:hover {
+        background: #153e2d;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 576px) {
+        .dashboard-welcome {
+            padding: 27px 23px;
+        }
+
+        .dashboard-welcome h1 {
+            font-size: 25px;
+        }
+
+        .account-card,
+        .dashboard-card {
+            padding: 23px;
+        }
+    }
+</style>
+
+<section class="donor-dashboard">
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <div class="dashboard-welcome reveal">
+            <div class="welcome-label">Donor Portal</div>
+
+            <h1>Welcome, {{ request.user.full_name }}!</h1>
+
+            <p>{{ request.user.email }}</p>
+            <p>Account Role: {{ request.user.role }}</p>
+        </div>
+
+        <div class="mb-4 reveal">
+            <h2 class="dashboard-heading">Donor Dashboard</h2>
+            <p class="dashboard-subtitle">
+                Manage your account and support meaningful change through your contributions.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Account Information -->
+            <div class="col-lg-6 reveal">
+                <div class="account-card h-100">
+
+                    <div class="card-icon">👤</div>
+
+                    <h3>Account Information</h3>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value">{{ request.user.full_name }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value">{{ request.user.email }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Account Role</span>
+                        <span class="detail-value">{{ request.user.role }}</span>
+                    </div>
+
+                    <div class="account-detail">
+                        <span class="detail-label">Account Status</span>
+                        <span class="detail-value">{{ request.user.status }}</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Donation Actions -->
+            <div class="col-lg-6">
+                <div class="row g-4">
+
+                    <div class="col-12 reveal">
+                        <div class="dashboard-card">
+
+                            <div class="card-icon">💚</div>
+
+                            <h3>Make a Donation</h3>
+
+                            <p>
+                                Your contribution can help support projects
+                                and create a positive impact in the community.
+                            </p>
+
+                            <a href="{% url 'donate' %}" class="dashboard-link">
+                                Donate Now →
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <div class="col-12 reveal">
+                        <div class="dashboard-card">
+
+                            <div class="card-icon">📋</div>
+
+                            <h3>Donation History</h3>
+
+                            <p>
+                                View and track your previous donations
+                                and check their payment status.
+                            </p>
+
+                            <a href="{% url 'donation_history' %}" class="dashboard-link">
+                                View Donation History →
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

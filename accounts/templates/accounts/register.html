@@ -1,0 +1,194 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Register | NGO-CMS{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-section {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 65px 15px;
+        background: #f8f8f0;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 520px;
+        background: white;
+        border: 1px solid #edf0e9;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 15px 45px rgba(31, 65, 45, 0.08);
+    }
+
+    .register-logo {
+        width: 65px;
+        height: 65px;
+        background: #e8efe3;
+        color: #245c43;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 auto 22px;
+    }
+
+    .register-card h1 {
+        color: #153e2d;
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .register-subtitle {
+        color: #758178;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .register-card .form-label {
+        color: #263b30;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .register-card input,
+    .register-card select {
+        width: 100%;
+        border: 1px solid #e2e8df;
+        border-radius: 12px;
+        padding: 13px 15px;
+        background: #fcfdfb;
+        outline: none;
+        transition: 0.3s ease;
+    }
+
+    .register-card input:focus,
+    .register-card select:focus {
+        border-color: #79a47b;
+        box-shadow: 0 0 0 3px rgba(121, 164, 123, 0.13);
+    }
+
+    .register-btn {
+        background: #245c43;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 14px;
+        font-weight: 600;
+        width: 100%;
+        transition: 0.3s ease;
+    }
+
+    .register-btn:hover {
+        background: #153e2d;
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(36, 92, 67, 0.18);
+    }
+
+    .register-card .errorlist {
+        color: #dc3545;
+        font-size: 13px;
+        padding-left: 18px;
+        margin-top: 6px;
+    }
+
+    .register-card a {
+        color: #245c43;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-card a:hover {
+        color: #79a47b;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 500px) {
+        .register-card {
+            padding: 28px 23px;
+        }
+    }
+</style>
+
+<section class="register-section">
+    <div class="register-card reveal">
+
+        <div class="register-logo">N</div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="register-subtitle">
+            Join NGO-CMS and become part of a positive change.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                {{ form.full_name }}
+                {{ form.full_name.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+                {{ form.role }}
+                {{ form.role.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Confirm Password</label>
+                {{ form.confirm_password }}
+                {{ form.confirm_password.errors }}
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create My Account →
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-muted mb-0">
+                Already have an account?
+                <a href="{% url 'login' %}">Login here</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
