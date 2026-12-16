@@ -16,7 +16,12 @@ from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load local environment variables
 load_dotenv(BASE_DIR / ".env")
+
+# Load production environment variables from the Home directory
+load_dotenv(BASE_DIR.parent / ".env", override=True)
 
 
 # Quick-start development settings - unsuitable for production
