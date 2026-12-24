@@ -1,8 +1,29 @@
+
 from decimal import Decimal
+
 import requests
 from decouple import config
 
-PAYPAL_BASE_URL = "https://api-m.sandbox.paypal.com"
+
+PAYPAL_BASE_URL = config(
+    "PAYPAL_BASE_URL",
+    default="https://api-m.sandbox.paypal.com"
+)
+
+PAYPAL_RETURN_URL = config(
+    "PAYPAL_RETURN_URL",
+    default="http://127.0.0.1:8000/donate/success/"
+)
+
+PAYPAL_CANCEL_URL = config(
+    "PAYPAL_CANCEL_URL",
+    default="http://127.0.0.1:8000/donate/cancel/"
+)
+
+PAYPAL_SUBSCRIPTION_RETURN_URL = config(
+    "PAYPAL_SUBSCRIPTION_RETURN_URL",
+    default="http://127.0.0.1:8000/donate/subscription/success/"
+)
 
 
 def get_paypal_access_token():
@@ -19,6 +40,8 @@ def get_paypal_access_token():
 
     response.raise_for_status()
     return response.json()["access_token"]
+
+
 def create_paypal_order(amount, currency="USD"):
     token = get_paypal_access_token()
 
@@ -39,21 +62,17 @@ def create_paypal_order(amount, currency="USD"):
                 }
             ],
             "application_context": {
-                "return_url": "http://127.0.0.1:8000/donate/success/",
-                "cancel_url": "http://127.0.0.1:8000/donate/cancel/",
+                "return_url": PAYPAL_RETURN_URL,
+                "cancel_url": PAYPAL_CANCEL_URL,
             },
         },
         timeout=20,
     )
 
-    if not response.ok:
-        raise Exception(f"PayPal API response: {response.text}")
+    response.raise_for_status()
+    return response.json()
 
-    data = response.json()
-    print("PAYPAL ORDER RESPONSE:", data)
-    return data
 
-         
 def capture_paypal_order(order_id):
     token = get_paypal_access_token()
 
@@ -68,6 +87,7 @@ def capture_paypal_order(order_id):
 
     response.raise_for_status()
     return response.json()
+
 
 def create_paypal_subscription_product():
     token = get_paypal_access_token()
@@ -87,17 +107,9 @@ def create_paypal_subscription_product():
         timeout=20,
     )
 
-    if not response.ok:
-        raise Exception(f"PayPal Product Error: {response.text}")
-
+    response.raise_for_status()
     return response.json()
-if __name__ == "__main__":
-    try:
-        result = create_paypal_subscription_product()
-        print("PRODUCT CREATED SUCCESSFULLY")
-        print("Product ID:", result.get("id"))
-    except Exception as e:
-        print("PAYPAL SUBSCRIPTION TEST FAILED:", e)
+
 
 def create_paypal_subscription_plan(product_id):
     token = get_paypal_access_token()
@@ -139,20 +151,9 @@ def create_paypal_subscription_plan(product_id):
         timeout=20,
     )
 
-    if not response.ok:
-        raise Exception(f"PayPal Plan Error: {response.text}")
-
+    response.raise_for_status()
     return response.json()
-if __name__ == "__main__":
-    try:
-        result = create_paypal_subscription_plan(
-            "PROD-6XS00082396716107"
-        )
-        print("MONTHLY PLAN CREATED")
-        print("Plan ID:", result.get("id"))
-        print("Plan Status:", result.get("status"))
-    except Exception as e:
-        print("PAYPAL PLAN TEST FAILED:", e)
+
 
 def create_paypal_subscription(plan_id):
     token = get_paypal_access_token()
@@ -169,34 +170,16 @@ def create_paypal_subscription(plan_id):
             "application_context": {
                 "brand_name": "NGO CMS",
                 "user_action": "SUBSCRIBE_NOW",
-                "return_url": "http://127.0.0.1:8000/donate/subscription/success/",
-                "cancel_url": "http://127.0.0.1:8000/donate/subscription/cancel/",
+                "return_url": PAYPAL_SUBSCRIPTION_RETURN_URL,
+                "cancel_url": PAYPAL_CANCEL_URL,
             },
         },
         timeout=20,
     )
 
-    if not response.ok:
-        raise Exception(f"PayPal Subscription Error: {response.text}")
-
+    response.raise_for_status()
     return response.json()
 
-if __name__ == "__main__":
-    try:
-        result = create_paypal_subscription(
-            "P-9XB92017YH647970LNMIWTRI"
-        )
-
-        print("SUBSCRIPTION CREATED")
-        print("Subscription ID:", result.get("id"))
-        print("Status:", result.get("status"))
-
-        for link in result.get("links", []):
-            if link.get("rel") == "approve":
-                print("Approval URL:", link.get("href"))
-
-    except Exception as e:
-        print("SUBSCRIPTION TEST FAILED:", e)
 
 def get_paypal_subscription_details(subscription_id):
     token = get_paypal_access_token()
@@ -210,8 +193,5 @@ def get_paypal_subscription_details(subscription_id):
         timeout=20,
     )
 
-    if not response.ok:
-        raise Exception(f"PayPal Subscription Error: {response.text}")
-
+    response.raise_for_status()
     return response.json()
-

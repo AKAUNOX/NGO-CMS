@@ -1,21 +1,38 @@
-
+﻿# Virtual environments
 venv/
+.venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Environment files and secrets
 .env
-db.sqlite3
-.vscode/
-
-# Environment and secret backup files
 .env.*
-*.webhook-backup
+!.env.example
 
-# Database backups
+# Database files and backups
+db.sqlite3
+*.sqlite3
 *.sql
 *.dump
 *.bak
 
-# Python and Django generated files
-.venv/
+# Django generated files and uploads
 staticfiles/
+media/
+
+# Logs
 *.log
+*.webhook-backup
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Hosting-specific files
+.htaccess
+config/dispatch.wsgi

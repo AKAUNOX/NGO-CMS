@@ -1,8 +1,0 @@
-Options +ExecCGI
-RewriteEngine On
-RewriteBase /
-
-RewriteRule ^(static/.*)$ - [L]
-RewriteRule ^(media/.*)$ - [L]
-RewriteRule ^(config/dispatch\.wsgi/.*)$ - [L]
-RewriteRule ^(.*)$ config/dispatch.wsgi/$1 [QSA,PT,L]

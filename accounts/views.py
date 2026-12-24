@@ -352,7 +352,7 @@ def donate_view(request):
             )
 
             if donation_type == "Monthly":
-                plan_id = "P-9XB92017YH647970LNMIWTRI"
+                plan_id = settings.PAYPAL_SUBSCRIPTION_PLAN_ID
 
                 subscription = create_paypal_subscription(plan_id)
 
@@ -517,4 +517,3 @@ def donation_history_view(request):
     )
 def api_documentation_view(request):
     return render(request, "accounts/api_documentation.html")
-
